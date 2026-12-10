@@ -30,7 +30,7 @@ Array<T>::Iterator Array<T>::reverseIterator() {
 template <typename T>
 Array<T>::Iterator::Iterator(const Array& arr, const bool is_reverse): is_reverse_(is_reverse) {
   if (is_reverse) {
-    curr_ptr_ = arr.arr_ + arr.size_;
+    curr_ptr_ = arr.arr_ + arr.size_ - 1;
     end_ptr_ = arr.arr_ - 1;
   } else {
     curr_ptr_ = arr.arr_;

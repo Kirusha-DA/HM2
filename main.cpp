@@ -81,6 +81,145 @@ TEST(ArrayTest, RemoveFromMiddleIsValid) {
   EXPECT_EQ(actual[3], 5);
 }
 
+
+TEST(IteratorTest, EmptyIteratorDoestNotHaveNextElement) {
+  // given
+  Array<int> arr = Array<int>();
+  auto iter = arr.iterator();
+
+  // when
+  bool actual = iter.hasNext();
+
+  // then 
+  EXPECT_FALSE(actual);
+}
+
+TEST(IteratorTest, OneElementIteratorHasNextElement) {
+  // given
+  Array<int> arr = Array<int>();
+  arr.insert(1);
+  auto iter = arr.iterator();
+
+  // when
+  bool actual = iter.hasNext();
+
+  // then
+  EXPECT_TRUE(actual);
+}
+
+TEST(IteratorTest, IteratorFetchesOneElement) {
+  // given
+  Array<int> arr = Array<int>();
+  arr.insert(67);
+
+  // when
+  auto it = arr.iterator();
+  int actual = it.get();
+
+  // then
+  EXPECT_EQ(actual, 67);
+}
+
+TEST(IteratorTest, IteratorGetsNextElement) {
+  // given
+  auto arr = Array<int>();
+  arr.insert(67);
+  arr.insert(68);
+
+  // when
+  auto it = arr.iterator();
+  it.next();
+  int actual = it.get();
+
+  // then
+  EXPECT_EQ(actual, 68);
+}
+
+TEST(IteratorTest, IteratorSetsElement) {
+  // given
+  auto arr = Array<int>();
+  arr.insert(67);
+
+  // when
+  auto it = arr.iterator();
+  it.set(123);
+
+  int actual = it.get();
+
+  // then
+  EXPECT_EQ(actual, 123);
+}
+
+// reverse iterator tests
+
+TEST(ReverseIteratorTest, EmptyIteratorDoestNotHaveNextElement) {
+  // given
+  Array<int> arr = Array<int>();
+  auto iter = arr.reverseIterator();
+
+  // when
+  bool actual = iter.hasNext();
+
+  // then
+  EXPECT_FALSE(actual);
+}
+
+TEST(ReverseIteratorTest, OneElementIteratorHasNextElement) {
+  // given
+  Array<int> arr = Array<int>();
+  arr.insert(1);
+  auto iter = arr.reverseIterator();
+
+  // when
+  bool actual = iter.hasNext();
+
+  // then
+  EXPECT_TRUE(actual);
+}
+
+TEST(ReverseIteratorTest, IteratorFetchesOneElement) {
+  // given
+  Array<int> arr = Array<int>();
+  arr.insert(67);
+
+  // when
+  auto it = arr.reverseIterator();
+  int actual = it.get();
+
+  // then
+  EXPECT_EQ(actual, 67);
+}
+
+TEST(ReverseIteratorTest, IteratorGetsNextElement) {
+  // given
+  auto arr = Array<int>();
+  arr.insert(67);
+  arr.insert(68);
+
+  // when
+  auto it = arr.reverseIterator();
+  it.next();
+  int actual = it.get();
+
+  // then
+  EXPECT_EQ(actual, 67);
+}
+
+TEST(ReverseIteratorTest, IteratorSetsElement) {
+  // given
+  auto arr = Array<int>();
+  arr.insert(67);
+
+  // when
+  auto it = arr.reverseIterator();
+  it.set(123);
+
+  int actual = it.get();
+
+  // then
+  EXPECT_EQ(actual, 123);
+}
+
 int main(int argc, char* argv[]) {
   testing::InitGoogleTest(&argc, argv);
   return RUN_ALL_TESTS();
