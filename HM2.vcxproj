@@ -151,7 +151,10 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="array_test.cpp" />
+    <ClCompile Include="iterator_test.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="reverse_iterator.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include=".clang-tidy" />
