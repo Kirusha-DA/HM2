@@ -2,6 +2,61 @@
 
 #include "array.hpp"
 
+TEST(ArrayTest, CopyConstructorIsValid) {
+  // given
+  Array<int> arr1;
+  arr1.insert(67);
+
+  // when
+  auto arr2 = arr1;
+  arr2[0] = 123;
+
+  // then
+  EXPECT_EQ(arr1[0], 67);
+}
+
+TEST(ArrayTest, AssignmentOperatorIsValid) {
+  // given
+  Array<int> arr1;
+  arr1.insert(67);
+
+  Array<int> arr2;
+
+  // when
+  arr2 = arr1;
+  arr2[0] = 123;
+
+  // then
+  EXPECT_EQ(arr1[0], 67);
+}
+
+TEST(ArrayTest, MoveConstorIsValid) {
+  // given
+  Array<int> arr1;
+  arr1.insert(67);
+
+  // when
+  auto arr2 = std::move(arr1);
+
+  // then
+  EXPECT_EQ(arr1.size(), 0);
+}
+
+TEST(ArrayTest, MoveAssignmentIsValid) {
+  // given
+  Array<int> arr1;
+  arr1.insert(67);
+
+  Array<int> arr2;
+  arr2.insert(123);
+
+  // when
+  arr2 = std::move(arr1);
+
+  // then
+  EXPECT_EQ(arr1.size(), 0);
+}
+
 TEST(ArrayTest, FillEmptyArrayIsValid) {
   // given
   Array<int> actual;
@@ -23,7 +78,7 @@ TEST(ArrayTest, FillEmptyArrayIsValid) {
 
 TEST(ArrayTest, RemoveFromBeginIsValid) {
   // given
-  Array<int> actual = Array<int>();
+  Array<int> actual;
   int new_elements[] = {1, 2, 3, 4, 5};
 
   for (const int& el : new_elements) {
@@ -43,7 +98,7 @@ TEST(ArrayTest, RemoveFromBeginIsValid) {
 
 TEST(ArrayTest, RemoveFromEndIsValid) {
   // given
-  Array<int> actual = Array<int>();
+  Array<int> actual;
   int new_elements[] = {1, 2, 3, 4, 5};
 
   for (const int& el : new_elements) {
@@ -63,7 +118,7 @@ TEST(ArrayTest, RemoveFromEndIsValid) {
 
 TEST(ArrayTest, RemoveFromMiddleIsValid) {
   // given
-  Array<int> actual = Array<int>();
+  Array<int> actual;
   int new_elements[] = {1, 2, 3, 4, 5};
 
   for (const int& el : new_elements) {
@@ -81,22 +136,21 @@ TEST(ArrayTest, RemoveFromMiddleIsValid) {
   EXPECT_EQ(actual[3], 5);
 }
 
-
 TEST(IteratorTest, EmptyIteratorDoestNotHaveNextElement) {
   // given
-  Array<int> arr = Array<int>();
+  Array<int> arr;
   auto iter = arr.iterator();
 
   // when
   bool actual = iter.hasNext();
 
-  // then 
+  // then
   EXPECT_FALSE(actual);
 }
 
 TEST(IteratorTest, OneElementIteratorHasNextElement) {
   // given
-  Array<int> arr = Array<int>();
+  Array<int> arr;
   arr.insert(1);
   auto iter = arr.iterator();
 
@@ -109,7 +163,7 @@ TEST(IteratorTest, OneElementIteratorHasNextElement) {
 
 TEST(IteratorTest, IteratorFetchesOneElement) {
   // given
-  Array<int> arr = Array<int>();
+  Array<int> arr;
   arr.insert(67);
 
   // when
@@ -122,7 +176,7 @@ TEST(IteratorTest, IteratorFetchesOneElement) {
 
 TEST(IteratorTest, IteratorGetsNextElement) {
   // given
-  auto arr = Array<int>();
+  Array<int> arr;
   arr.insert(67);
   arr.insert(68);
 
@@ -137,7 +191,7 @@ TEST(IteratorTest, IteratorGetsNextElement) {
 
 TEST(IteratorTest, IteratorSetsElement) {
   // given
-  auto arr = Array<int>();
+  Array<int> arr;
   arr.insert(67);
 
   // when
@@ -154,7 +208,7 @@ TEST(IteratorTest, IteratorSetsElement) {
 
 TEST(ReverseIteratorTest, EmptyIteratorDoestNotHaveNextElement) {
   // given
-  Array<int> arr = Array<int>();
+  Array<int> arr;
   auto iter = arr.reverseIterator();
 
   // when
@@ -166,7 +220,7 @@ TEST(ReverseIteratorTest, EmptyIteratorDoestNotHaveNextElement) {
 
 TEST(ReverseIteratorTest, OneElementIteratorHasNextElement) {
   // given
-  Array<int> arr = Array<int>();
+  Array<int> arr;
   arr.insert(1);
   auto iter = arr.reverseIterator();
 
@@ -179,7 +233,7 @@ TEST(ReverseIteratorTest, OneElementIteratorHasNextElement) {
 
 TEST(ReverseIteratorTest, IteratorFetchesOneElement) {
   // given
-  Array<int> arr = Array<int>();
+  Array<int> arr;
   arr.insert(67);
 
   // when
@@ -192,7 +246,7 @@ TEST(ReverseIteratorTest, IteratorFetchesOneElement) {
 
 TEST(ReverseIteratorTest, IteratorGetsNextElement) {
   // given
-  auto arr = Array<int>();
+  Array<int> arr;
   arr.insert(67);
   arr.insert(68);
 
@@ -207,7 +261,7 @@ TEST(ReverseIteratorTest, IteratorGetsNextElement) {
 
 TEST(ReverseIteratorTest, IteratorSetsElement) {
   // given
-  auto arr = Array<int>();
+  Array<int> arr;
   arr.insert(67);
 
   // when
