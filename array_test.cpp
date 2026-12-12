@@ -2,6 +2,7 @@
 
 #include <gtest/gtest.h>
 
+#include <string>
 TEST(ArrayTest, CopyConstructorIsValid) {
   // given
   Array<int> arr1;
@@ -134,4 +135,22 @@ TEST(ArrayTest, RemoveFromMiddleIsValid) {
   EXPECT_EQ(actual[1], 2);
   EXPECT_EQ(actual[2], 4);
   EXPECT_EQ(actual[3], 5);
+}
+
+TEST(ArrayTest, RemoveFromMiddleIsValidForString) {
+  // given
+  Array<std::string> actual;
+  std::string new_elements[] = {"1", "2", "3"};
+
+  for (const std::string& el : new_elements) {
+    actual.insert(el);
+  }
+
+  // when
+  actual.remove((actual.size() - 1) / 2);
+
+  // then
+  ASSERT_EQ(actual.size(), 2);
+  EXPECT_EQ(actual[0], "1");
+  EXPECT_EQ(actual[1], "3");
 }
